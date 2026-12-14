@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="NeoRefログ" />
+    <meta name="theme-color" content="#181a1f" />
+    <title>NeoRef 行動ログ (iPad)</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="app-header">
+        <div class="app-title">NeoRef 行動ログ</div>
+        <div class="header-actions">
+          <button id="btn-refresh" type="button" class="btn btn-sm hidden">更新</button>
+          <button id="btn-logout" type="button" class="btn btn-sm hidden">ログアウト</button>
+        </div>
+      </header>
+
+      <div id="status-toast" class="status-toast hidden"></div>
+
+      <!-- Login View -->
+      <section id="view-login" class="card hidden">
+        <h2>Supabase ログイン</h2>
+        <p class="hint">
+          URL・API Key は <code>?url=...&amp;key=...</code> で自動入力できます。
+        </p>
+        <form id="login-form" class="stack">
+          <label class="field">
+            <span>Supabase URL</span>
+            <input id="inp-url" type="url" required placeholder="https://xxxxx.supabase.co" />
+          </label>
+          <label class="field">
+            <span>Anon / Publishable Key</span>
+            <input id="inp-key" type="text" required placeholder="sb_publishable_..." />
+          </label>
+          <label class="field">
+            <span>メールアドレス</span>
+            <input id="inp-email" type="email" autocomplete="username" required placeholder="you@example.com" />
+          </label>
+          <label class="field">
+            <span>パスワード</span>
+            <input id="inp-password" type="password" autocomplete="current-password" required />
+          </label>
+          <button id="btn-login-submit" type="submit" class="btn btn-primary btn-lg">
+            ログイン
+          </button>
+        </form>
+      </section>
+
+      <!-- Main Activity View -->
+      <main id="view-main" class="stack hidden">
+        <!-- Active Running Activity Banner -->
+        <section id="running-banner" class="running-banner hidden">
+          <div class="running-info">
+            <span class="pulse-dot"></span>
+            <span id="running-label">現在：めし中（経過 0分）</span>
+          </div>
+          <button id="btn-stop-running" type="button" class="btn btn-danger">終了する</button>
+        </section>
+
+        <!-- No Active Session Card -->
+        <section id="no-session-card" class="card center-card hidden">
+          <p class="hint">現在アクティブな1日セッションがありません。</p>
+          <button id="btn-start-today" type="button" class="btn btn-primary btn-xl">
+            今日を開始（起床記録）
+          </button>
+        </section>
+
+        <!-- Active Session Controls -->
+        <section id="session-controls" class="stack hidden">
+          <div class="card">
+            <div class="row-between">
+              <div>
+                <div id="session-date-title" class="section-title">2026-12-14</div>
+                <div id="session-wake-meta" class="sub-meta">起床: --:--</div>
+              </div>
+              <button id="btn-set-wake-now" type="button" class="btn btn-sm">起床を今にセット</button>
+            </div>
+
+            <div class="wake-edit-row">
+              <input id="inp-wake-hhmm" type="text" class="input-compact" placeholder="HH:MM" />
+              <button id="btn-save-wake" type="button" class="btn btn-sm">起床修正</button>
+            </div>
+
+            <div class="wake-edit-row">
+              <input id="inp-pre-note" type="text" class="input-grow" placeholder="着手前メモを追記・編集..." />
+              <button id="btn-save-pre-note" type="button" class="btn btn-sm">保存</button>
+            </div>
+          </div>
+
+          <!-- 1-Tap Activity Toggle Buttons -->
+          <div class="card">
+            <div class="section-title">1タップ行動記録（開始 / 終了）</div>
+            <div id="activity-btn-grid" class="tap-grid"></div>
+          </div>
+
+          <!-- Quick 1-Line Note -->
+          <div class="card">
+            <div class="section-title">クイックメモ</div>
+            <form id="quick-note-form" class="wake-edit-row">
+              <input
+                id="inp-quick-note"
+                type="text"
+                class="input-grow"
+                placeholder="雑念・メモを1行入力..."
+              />
+              <button type="submit" class="btn btn-primary">送信</button>
+            </form>
+          </div>
+
+          <!-- Today's Summary & Mini Timeline -->
+          <div class="card">
+            <div class="row-between">
+              <div class="section-title">今日のタイムライン（PC ＆ iPad統合）</div>
+              <span id="sync-time-meta" class="sub-meta">同期済み</span>
+            </div>
+            <div class="kpi-strip">
+              <div class="kpi-box">
+                <div class="kpi-lbl">実働合計</div>
+                <div id="kpi-work" class="kpi-val">0m</div>
+              </div>
+              <div class="kpi-box kpi-idle">
+                <div class="kpi-lbl">無の時間 (≥30m)</div>
+                <div id="kpi-idle" class="kpi-val">0m</div>
+              </div>
+            </div>
+            <div id="timeline-list" class="timeline-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

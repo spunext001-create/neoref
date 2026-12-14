@@ -1,0 +1,19 @@
+{
+  "name": "NeoRef 行動ログ",
+  "short_name": "NeoRefログ",
+  "description": "NeoRefと双方向同期するiPad用1タップ行動記録PWA",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#181a1f",
+  "theme_color": "#181a1f",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%231e222a'/%3E%3Crect x='22' y='22' width='148' height='148' rx='24' fill='none' stroke='%236b8cae' stroke-width='12'/%3E%3Cpath d='M62 132V60l68 72V60' fill='none' stroke='%23eef3f8' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
